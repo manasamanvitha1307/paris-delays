@@ -33,6 +33,26 @@ I use January 2019 to November 2026: 1,177 rows covering 13 lines (RER A to E an
 
 Weather: daily maximum and minimum temperature, precipitation and maximum wind gusts for central Paris (latitude 48.85, longitude 2.35) from the [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api), downloaded on 21 December 2026. Weather data by [Open-Meteo.com](https://open-meteo.com/).
 
+## Dashboard
+
+Built in Power BI from the exported tables in `data/`. The line filter drives the time series.
+
+![Dashboard overview](images/00_dashboard.png)
+
+**RER B (worst) against line H (best).** The gap never closes once in eight years.
+
+![RER B vs line H](images/01_punctuality_b_vs_h.png)
+
+**All 13 lines ranked by average punctuality.** Four of the five RER lines sit in the bottom four.
+
+![Average punctuality by line](images/02_ranking.png)
+
+**Hot summer months against other summer months.** Every line is worse when it's hot, by 1.8 points on average.
+
+![Hot month penalty](images/03_hot_months.png)
+
+The report file is `powerbi/paris_delays.pbix`.
+
 ## Data Notes
 
 1. No data for any line in December 2019 and January 2020 (national strike, as documented by the dataset), and in April 2020 and May 2020 (reason not documented in the dataset, possibly the first COVID lockdown).
@@ -74,6 +94,5 @@ All queries are in the `sql` folder and run with `python run_sql.py sql/<file>.s
 
 ## Next Steps
 
-- Build a Power BI dashboard of the results.
 - Find the cause of line U's summer 2022 drop in IDFM's monthly bulletins.
 - Add the metro from IDFM's monthly punctuality bulletins.
