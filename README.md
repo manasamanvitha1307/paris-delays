@@ -39,6 +39,10 @@ Built in Power BI from the exported tables in `data/`. The line filter drives th
 
 ![Dashboard overview](images/00_dashboard.png)
 
+**All 13 lines at once.** The deep plunge in mid-2022 is line U, which I could not explain from the data.
+
+![All 13 lines](images/04_all_lines.png)
+
 **RER B (worst) against line H (best).** The gap never closes once in eight years.
 
 ![RER B vs line H](images/01_punctuality_b_vs_h.png)
@@ -93,6 +97,7 @@ All queries are in the `sql` folder and run with `python run_sql.py sql/<file>.s
 - Differences between lines and periods show patterns, not causes. The 13 lines share the same months and the same weather, so they are not 13 independent tests.
 
 ## Next Steps
+
 
 - Find the cause of line U's summer 2022 drop in IDFM's monthly bulletins.
 - Add the metro from IDFM's monthly punctuality bulletins.
