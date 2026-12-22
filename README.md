@@ -24,6 +24,7 @@ Do hot, cold or rainy months experience lower railway punctuality?
 - August is the best month of the year (93.2% average) and November the worst (88.54%), with the COVID years excluded.
 - In the 8 hot months from June to September (a hot month being 5 or more days at 30°C or above), all 13 lines did worse than in other summer months. The gap runs from 0.6 to 3.4 points, averaging about 1.8, and is widest on J (-3.38), A (-2.88), D (-2.76) and R (-2.75).
 - Comparing each month against its own seasonal norm, every line comes out negative again, but most of the correlations are small enough to be noise. Only RER D is clearly beyond it at -0.39, with RER A borderline at -0.25. Rain lands between -0.14 and 0.25, which is nothing.
+
 ## Data Source
 
 Monthly passenger punctuality ("Taux de ponctualité") by line, from [Régularité mensuelle Transilien](https://www.data.gouv.fr/datasets/regularite-mensuelle-transilien-1) on data.gouv.fr (Région Île-de-France, SNCF Voyageurs, ODbL licence). Downloaded on 19 December 2026.
@@ -43,13 +44,13 @@ The deep plunge in mid-2022 is line U, which I could not explain from the data.
 
 ![All 13 lines](images/04_all_lines.png)
 
-**RER B against line H, the worst line and the best one.** The gap never closes once in eight years.
+RER B against line H, the worst line and the best one. The gap never closes once in eight years.
 
 ![RER B vs line H](images/01_punctuality_b_vs_h.png)
 
 ![Average punctuality by line](images/02_ranking.png)
 
-Every bar points the wrong way
+Every line is worse in hot months. None goes the other way.
 
 ![Hot month penalty](images/03_hot_months.png)
 
@@ -64,8 +65,6 @@ The report file is `powerbi/paris_delays.pbix`.
 5. Five lines (A, J, L, N, P) have their worst month in November 2023, and line K had a large drop that month. Transilien's [November 2023 punctuality page](https://www.transilien.com/fr/premieres-lignes/prl-ponctualite-novembre-2023) names Storm Ciaran as the main incident, affecting all lines (1,863,397 travellers impacted). This is a likely explanation, not something my data proves.
 6. As a check, my June 2026 RER D figure (77.29%) matches the figure in IDFM's published bulletin (77.3%).
 7. A "hot month" means 5 or more days with a maximum temperature of 30°C or above. 12 of the 95 months qualify, and 8 of those fall inside the period used for the comparison.
-
-## Method
 
 ## Method
 
@@ -86,6 +85,7 @@ All queries are in the `sql` folder and run with `python run_sql.py sql/<file>.s
 - Excel (to inspect the raw file)
 - Power BI
 - Git and GitHub
+
 ## Limitations
 
 - The data is monthly and weighted by passengers, by line. It cannot show hours or weekdays.
@@ -96,7 +96,6 @@ All queries are in the `sql` folder and run with `python run_sql.py sql/<file>.s
 - Differences between lines and periods show patterns, not causes. The 13 lines share the same months and the same weather, so they are not 13 independent tests.
 
 ## Next Steps
-
 
 - Find the cause of line U's summer 2022 drop in IDFM's monthly bulletins.
 - Add the metro from IDFM's monthly punctuality bulletins.
