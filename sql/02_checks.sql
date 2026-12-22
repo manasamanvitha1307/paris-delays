@@ -1,0 +1,4 @@
+SELECT CAST(m AS DATE) AS missing_month
+FROM generate_series(DATE '2019-01-01', DATE '2026-11-01', INTERVAL 1 MONTH) AS t(m)
+WHERE CAST(m AS DATE) NOT IN (SELECT month FROM punctuality)
+ORDER BY 1;

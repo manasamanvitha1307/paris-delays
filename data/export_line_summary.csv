@@ -1,0 +1,14 @@
+line_code,line_name,service,avg_all,pre_covid,covid,recent,change_vs_2019
+B,RER B,RER,84.41,84.73,83.44,84.69,-0.04
+D,RER D,RER,86.15,85.76,87.78,85.64,-0.11
+A,RER A,RER,87.84,87.16,87.58,88.06,0.89
+C,RER C,RER,88.46,87.87,90.75,87.76,-0.11
+R,Paris Sud Est,Transilien,88.76,85.84,88.23,89.49,3.65
+P,Paris Est,Transilien,90.4,87.95,91.56,90.44,2.49
+E,RER E,RER,92.23,91.55,93.27,91.99,0.44
+J,Paris Saint-Lazare Nord,Transilien,92.36,90.42,92.27,92.76,2.34
+U,La Verrière - La Défense,Transilien,93.36,95.14,96.12,91.9,-3.24
+K,Paris Nord Crépy,Transilien,94.02,92.49,92.27,94.92,2.43
+L,Paris Saint-Lazare Sud,Transilien,94.06,93.1,94.55,94.06,0.96
+N,Paris Montparnasse,Transilien,94.11,92.17,93.54,94.67,2.5
+H,Paris Nord Ouest,Transilien,94.78,94.09,94.67,94.95,0.86
