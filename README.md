@@ -4,7 +4,7 @@
 
 ## Project Overview
 
-This project analyses monthly punctuality data from the Paris RER and Transilien railway network to identify which lines are least reliable, how punctuality has changed since 2019, seasonal patterns and possible weather-related effects.
+I wanted to know which Paris lines are worst to rely on, whether the weak ones have improved since 2019, and whether heat has anything to do with it. The data is monthly, line by line, published by SNCF.
 
 ## Research Questions
 
@@ -21,10 +21,9 @@ Do hot, cold or rainy months experience lower railway punctuality?
 
 - **RER B is the least punctual line**, averaging 84.41% over 91 months, followed by RER D (86.15%) and RER A (87.84%). Line H is the most punctual (94.78%).
 - **Compared with 2019**, Transilien lines R (+3.65 points), N (+2.50), P (+2.49), K (+2.43) and J (+2.34) improved most, while RER B, C and D are flat (within 0.11 points). In 2026 (January to November) RER D averages 81.72%, the lowest of all 13 lines.
-- **August is the best month** (93.2% average) and **November the worst** (88.54%), with the COVID years excluded.
-- **Hot summer months are less punctual.** In the 8 hot months from June to September (5 or more days at 30°C or above), all 13 lines are less punctual than in other summer months, by 0.6 to 3.4 points and about 1.8 points on average. The gap is largest for lines J (-3.38), A (-2.88), D (-2.76) and R (-2.75).
-- **Warmer-than-usual months go with lower-than-usual punctuality on all 13 lines**, but the link is clear only for RER D (correlation -0.39) and borderline for RER A (-0.25). **Rain shows no clear link** (correlations between -0.14 and 0.25).
-
+- August is the best month of the year (93.2% average) and November the worst (88.54%), with the COVID years excluded.
+- In the 8 hot months from June to September (a hot month being 5 or more days at 30°C or above), all 13 lines did worse than in other summer months. The gap runs from 0.6 to 3.4 points, averaging about 1.8, and is widest on J (-3.38), A (-2.88), D (-2.76) and R (-2.75).
+- Comparing each month against its own seasonal norm, every line comes out negative again, but most of the correlations are small enough to be noise. Only RER D is clearly beyond it at -0.39, with RER A borderline at -0.25. Rain lands between -0.14 and 0.25, which is nothing.
 ## Data Source
 
 Monthly passenger punctuality ("Taux de ponctualité") by line, from [Régularité mensuelle Transilien](https://www.data.gouv.fr/datasets/regularite-mensuelle-transilien-1) on data.gouv.fr (Région Île-de-France, SNCF Voyageurs, ODbL licence). Downloaded on 19 December 2026.
@@ -39,19 +38,18 @@ Built in Power BI from the exported tables in `data/`. The line filter drives th
 
 ![Dashboard overview](images/00_dashboard.png)
 
-**All 13 lines at once.** The deep plunge in mid-2022 is line U, which I could not explain from the data.
+**All 13 lines at once. The plunge in mid-2022 is line U, which I could not explain.** 
+The deep plunge in mid-2022 is line U, which I could not explain from the data.
 
 ![All 13 lines](images/04_all_lines.png)
 
-**RER B (worst) against line H (best).** The gap never closes once in eight years.
+**RER B against line H, the worst line and the best one.** The gap never closes once in eight years.
 
 ![RER B vs line H](images/01_punctuality_b_vs_h.png)
 
-**All 13 lines ranked by average punctuality.** Four of the five RER lines sit in the bottom four.
-
 ![Average punctuality by line](images/02_ranking.png)
 
-**Hot summer months against other summer months.** Every line is worse when it's hot, by 1.8 points on average.
+Every bar points the wrong way
 
 ![Hot month penalty](images/03_hot_months.png)
 
@@ -65,17 +63,17 @@ The report file is `powerbi/paris_delays.pbix`.
 4. Line U fell to 44.9% in July 2022, then 63.3% and 74.0% in the next two months. I did not find the cause: IDFM's summer 2022 works review does not mention line U closures in the part I read. Without those three months its recent average is 93.77%, against 95.14% in 2019.
 5. Five lines (A, J, L, N, P) have their worst month in November 2023, and line K had a large drop that month. Transilien's [November 2023 punctuality page](https://www.transilien.com/fr/premieres-lignes/prl-ponctualite-novembre-2023) names Storm Ciaran as the main incident, affecting all lines (1,863,397 travellers impacted). This is a likely explanation, not something my data proves.
 6. As a check, my June 2026 RER D figure (77.29%) matches the figure in IDFM's published bulletin (77.3%).
-7. A "hot month" means 5 or more days with a maximum temperature of 30°C or above. Only 12 of the 95 months qualify.
+7. A "hot month" means 5 or more days with a maximum temperature of 30°C or above. 12 of the 95 months qualify, and 8 of those fall inside the period used for the comparison.
 
 ## Method
 
-- Loaded and cleaned the CSV with DuckDB and SQL, keeping January 2019 onwards.
-- Split the data into three periods: pre-COVID (2019), COVID (2020 to 2021) and recent (2022 onwards).
-- Checked for duplicates and missing months.
-- Analysed with GROUP BY, FILTER, LAG, RANK and a 12-month rolling average.
-- Downloaded daily weather with Python (requests and pandas) and summarised it by month in SQL: hot days (30°C or above), freezing days (0°C or below), rainy days (1 mm or more), total rain, maximum gust and average temperature.
-- Joined the weather to punctuality by month and checked that every punctuality row matched.
-- Tested the weather link in two ways: (1) the correlation between how far a month's temperature or rain is from the usual for that calendar month and how far a line's punctuality is from its usual for that month, which removes the seasonal effect; (2) the average punctuality in hot against other summer months (June to September), leaving out the COVID years and July to September 2022.
+## Method
+
+I loaded the CSV into DuckDB, kept January 2019 onwards, and tagged each row as pre-COVID (2019), COVID (2020 to 2021) or recent (2022 onwards). I checked for duplicates and counted the months per line before anything else, which is how the line U gap and the four empty months turned up. The analysis uses GROUP BY, FILTER, LAG, RANK and a 12-month rolling average.
+
+For the weather I downloaded daily figures with Python (requests and pandas) and summarised them by month in SQL: hot days (30°C or above), freezing days (0°C or below), rainy days (1 mm or more), total rain, maximum gust and average temperature. Joining it to punctuality by month left zero unmatched rows.
+
+I tested the weather link two ways. First, each month against its own seasonal norm, so June is only ever compared with other Junes. Second, hot summer months against other summer months, leaving out the COVID years and July to September 2022.
 
 All queries are in the `sql` folder and run with `python run_sql.py sql/<file>.sql`.
 
@@ -86,7 +84,8 @@ All queries are in the `sql` folder and run with `python run_sql.py sql/<file>.s
 - SQL
 - Open-Meteo API
 - Excel (to inspect the raw file)
-
+- Power BI
+- Git and GitHub
 ## Limitations
 
 - The data is monthly and weighted by passengers, by line. It cannot show hours or weekdays.
